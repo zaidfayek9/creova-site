@@ -18,9 +18,9 @@ npm run preview  # serve the build
 
 ## What is where
 
-- `src/App.tsx` — all content: the 22 pieces with their English and Arabic names and photos, the five categories, the intro SVG animation, the hero, the shop, the feedback block, the footer.
+- `src/App.tsx` — all content: the 23 pieces with their English and Arabic names and photos, the five categories, the intro SVG animation, the hero, the shop, the feedback block, the footer.
 - `src/style.css` — palette (green `#123a2b`, deep green `#0e2e22`, cream `#faf5ec`), the type scale, the intro animation, the responsive rules.
-- `src/photos/` — the 29 product photos that make up the 22 pieces, straight from her Instagram.
+- `src/photos/` — the 28 product photos that make up the 23 pieces, straight from her Instagram.
 - `src/fonts/` — self-hosted webfonts: Great Vibes (the script name), Baskervville (display), Trirong (body), Aref Ruqaa (Arabic). No external font or image requests, no analytics, no tracking.
 
 ## Notes

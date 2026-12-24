@@ -19,6 +19,7 @@ import p0502 from './photos/05-02.jpg';
 import p0601 from './photos/06-01.jpg';
 import p0602 from './photos/06-02.jpg';
 import p0701 from './photos/07-01.jpg';
+import heroPiece from './photos/hero-piece.png';
 import p0702 from './photos/07-02.jpg';
 import p0703 from './photos/07-03.jpg';
 import p0801 from './photos/08-01.jpg';
@@ -62,7 +63,7 @@ const sections: Section[] = [
             },
             {
                 en: 'Triangle with a red star',
-                ar: 'مثلث ونجمة حمرا',
+                ar: 'دلاية مثلثة بنجمة حمراء',
                 descEn: 'A glossy black triangle, a small red star and green beads, on a green cord.',
                 descAr: 'مثلث أسود لامع، نجمة حمرا صغيرة وخرزات خضرا، على حبل أخضر.',
                 images: [{ src: p0101, alt: 'Black triangle pendant with a red star and green beads on a green cord' }],
@@ -104,7 +105,7 @@ const sections: Section[] = [
             },
             {
                 en: 'Green oval with a rose',
-                ar: 'بيضة خضرا بوردة',
+                ar: 'دلاية بيضاوية خضراء عليها وردة',
                 descEn: 'A green oval with a red rose painted inside it, on a green cord with beads.',
                 descAr: 'بيضة خضرا فيها وردة حمرا مرسومة، على حبل أخضر وخرزات.',
                 images: [{ src: p0301, alt: 'Green oval pendant with a painted red rose on a green cord' }],
@@ -125,7 +126,7 @@ const sections: Section[] = [
             },
             {
                 en: 'Sunflower oval',
-                ar: 'بيضة شمس',
+                ar: 'دلاية بيضاوية عليها زهرة عباد الشمس',
                 descEn: 'An amber oval with a painted sunflower, on a brown cord.',
                 descAr: 'بيضة عسلي فيها شمس مرسومة، على حبل بني.',
                 images: [{ src: p0304, alt: 'Amber oval pendant with a painted sunflower on a brown cord' }],
@@ -139,7 +140,7 @@ const sections: Section[] = [
             },
             {
                 en: 'Speckled green oval',
-                ar: 'بيضة خضرا منقطة',
+                ar: 'دلاية بيضاوية خضراء منقطة',
                 descEn: 'A speckled green oval on a black cord, and the same piece held in the hand.',
                 descAr: 'بيضة خضرا منقطة على حبل أسود، والقطعة نفسها في اليد.',
                 images: [
@@ -198,8 +199,8 @@ const sections: Section[] = [
         ],
     },
     {
-        en: 'Lighters',
-        ar: 'ولاعات',
+        en: 'Lighter cases',
+        ar: 'جرابات الولّاعات',
         pieces: [
             {
                 en: 'Spider lighter case',
@@ -211,8 +212,8 @@ const sections: Section[] = [
         ],
     },
     {
-        en: 'Trinket dishes & holders',
-        ar: 'أطباق وحاملات',
+        en: 'Jewellery holders',
+        ar: 'حاملات الإكسسوارات',
         pieces: [
             {
                 en: 'Mushroom holder',
@@ -233,7 +234,7 @@ const sections: Section[] = [
         pieces: [
             {
                 en: 'Black spiral earrings',
-                ar: 'حلق حلزون أسود',
+                ar: 'أقراط سوداء بتصميم حلزوني',
                 descEn: 'A pair of black spiral discs on silver hooks.',
                 descAr: 'حلق دائري أسود بحلزون، بتعليقة فضية.',
                 images: [{ src: p0306, alt: 'Pair of black spiral disc earrings with silver hooks on linen' }],
@@ -254,60 +255,191 @@ const DM = 'https://ig.me/m/creova_0';
 
 const mushroom = findPiece('Mushroom holder');
 
-/* ---------- intro: her logo, and her shapes growing out of it ---------- */
+/* ---------- intro: a little bouquet of clay, growing out of the dish ---------- */
 
-function Grow() {
+function Leaf({ x, y, r }: { x: number; y: number; r: number }) {
+    return <ellipse cx={x} cy={y} rx="9.5" ry="4.4" fill="#6FA35A" transform={`rotate(${r} ${x} ${y})`} />;
+}
+
+function Intro() {
+    /* Forms are drawn behind the wordmark and start at its baseline, then rise
+       into place, so each one reads as growing out of the letters. The pieces
+       come from the catalogue: the spider lighter case, a pendant on its
+       swinging chain, the black spiral earrings and the star pendant. */
     return (
-        <svg className="cv-grow" viewBox="0 0 720 300" fill="none" aria-hidden="true">
-            <g className="cv-shape s1">
-                <path className="cv-draw" d="M62 300V286" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <circle className="cv-pop" cx="62" cy="274" r="9" stroke="currentColor" strokeWidth="1.6" />
-                <circle className="cv-pop" cx="62" cy="252" r="9" stroke="currentColor" strokeWidth="1.6" />
-                <circle className="cv-pop" cx="62" cy="230" r="9" stroke="currentColor" strokeWidth="1.6" />
-                <circle className="cv-pop" cx="62" cy="208" r="9" stroke="currentColor" strokeWidth="1.6" />
+        <svg className="ci-svg" viewBox="0 0 700 460" fill="none" aria-hidden="true">
+            <g transform="translate(196 226) scale(1.1)">
+                <g className="ci-pop" style={{ '--from': '164px', animationDelay: '600ms' } as React.CSSProperties}>
+                    <path d="M0-40V-52" stroke="#C9A227" strokeWidth="2" />
+                    <path d="M0-26L6.5-8.9 24.7-8 10.5 3.4 15.3 21 0 11-15.3 21-10.5 3.4-24.7-8-6.5-8.9Z" fill="#E4D3B8" />
+                </g>
             </g>
 
-            <g className="cv-shape s2">
-                <path className="cv-draw" d="M170 300V206" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path className="cv-draw d2" d="M162 206h16v-34h-16z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-                <path className="cv-pop" d="M170 168c7-9 2-20 0-24-2 4-7 15 0 24z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            <g transform="translate(322 176) rotate(-7) scale(1.14)">
+                <g className="ci-pop" style={{ '--from': '214px', animationDelay: '740ms' } as React.CSSProperties}>
+                    <rect x="-28" y="-30" width="56" height="88" rx="10" fill="#B32E24" />
+                    <rect x="-16" y="-54" width="32" height="26" rx="4" fill="#C9CCCE" />
+                    <rect x="-16" y="-54" width="32" height="7" rx="3" fill="#9A9EA1" />
+                    <ellipse cx="0" cy="6" rx="13" ry="16" fill="#141414" />
+                    <ellipse cx="0" cy="-11" rx="8" ry="7" fill="#141414" />
+                    <g stroke="#141414" strokeWidth="3.4" strokeLinecap="round">
+                        <path d="M-8-14L-23-23" /><path d="M-9-6L-25-6" />
+                        <path d="M-8 2L-24 9" /><path d="M-7 11L-20 21" />
+                        <path d="M8-14L23-23" /><path d="M9-6L25-6" />
+                        <path d="M8 2L24 9" /><path d="M7 11L20 21" />
+                    </g>
+                </g>
             </g>
 
-            <g className="cv-shape s3">
-                <path className="cv-draw" d="M300 300v-52" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path className="cv-pop" d="M264 248c0-26 16-38 36-38s36 12 36 38c-24 6-48 6-72 0z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-                <circle className="cv-pop dot" cx="286" cy="234" r="2.4" fill="currentColor" />
-                <circle className="cv-pop dot" cx="314" cy="230" r="2.4" fill="currentColor" />
+            <g transform="translate(444 190) scale(1.08)">
+                <g className="ci-pop" style={{ '--from': '200px', animationDelay: '880ms' } as React.CSSProperties}>
+                    <g className="ci-swing">
+                        <path d="M0-58V-12" stroke="#C9A227" strokeWidth="1.6" />
+                        <circle cx="0" cy="-52" r="3.6" stroke="#C9A227" strokeWidth="1.6" />
+                        <circle cx="0" cy="-40" r="3.6" stroke="#C9A227" strokeWidth="1.6" />
+                        <circle cx="0" cy="-28" r="3.6" stroke="#C9A227" strokeWidth="1.6" />
+                        <circle cx="0" cy="-16" r="3.6" stroke="#C9A227" strokeWidth="1.6" />
+                        <circle cx="0" cy="12" r="24" fill="#E4D3B8" />
+                        <circle cx="0" cy="12" r="14" stroke="#8C6A3F" strokeWidth="1.6" opacity=".45" />
+                    </g>
+                </g>
             </g>
 
-            <g className="cv-shape s4">
-                <path className="cv-draw" d="M430 300v-64c0-14 0-22 0-32" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path className="cv-pop" d="M430 178l7 16 17 2-12 13 3 17-15-9-15 9 3-17-12-13 17-2z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            <g transform="translate(544 214) scale(1.06)">
+                <g className="ci-pop" style={{ '--from': '176px', animationDelay: '1000ms' } as React.CSSProperties}>
+                    <path d="M0-36c0-12 12-12 12 0" stroke="#D8DBDD" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M0-24v6" stroke="#D8DBDD" strokeWidth="2" />
+                    <circle cx="0" cy="6" r="19" fill="#161616" />
+                    <path d="M0 6a9 9 0 1 1 6.4-2.6" stroke="#4E4E4E" strokeWidth="2" fill="none" strokeLinecap="round" />
+                </g>
             </g>
 
-            <g className="cv-shape s5">
-                <path className="cv-draw" d="M540 300v-56" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path className="cv-pop" d="M540 244c-20 0-30-16-30-32 18-2 30 12 30 32zM540 244c20 0 30-16 30-32-18-2-30 12-30 32z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-                <path className="cv-pop" d="M540 244v-28" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            </g>
-
-            <g className="cv-shape s6">
-                <path className="cv-draw" d="M654 300c0-34 14-52 14-74" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <circle className="cv-pop" cx="662" cy="214" r="6" stroke="currentColor" strokeWidth="1.6" />
-                <circle className="cv-pop" cx="666" cy="194" r="5" stroke="currentColor" strokeWidth="1.6" />
-                <circle className="cv-pop" cx="670" cy="176" r="4" stroke="currentColor" strokeWidth="1.6" />
-            </g>
+            <text className="ci-word" x="350" y="390" textAnchor="middle">Créova</text>
         </svg>
+    );
+}
+
+const slugify = (s: string) =>
+    s
+        .toLowerCase()
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+
+const sectionId = (section: Section) => `collection-${slugify(section.en)}`;
+
+/* ---------- one horizontal row per collection ---------- */
+
+function PieceRow({ section, onOpen }: { section: Section; onOpen: (piece: Piece) => void }) {
+    const row = React.useRef<HTMLDivElement>(null);
+
+    const nudge = (dir: number) => {
+        const el = row.current;
+        if (!el) return;
+        const card = el.querySelector<HTMLElement>('.cv-card');
+        const step = card ? card.offsetWidth + 18 : el.clientWidth * 0.8;
+        el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+
+    return (
+        <div className="cv-cat" id={sectionId(section)}>
+            <div className="cv-cat-head" data-rv="">
+                <h3 className="cv-cat-en">{section.en}</h3>
+                <span className="cv-cat-ar" lang="ar" dir="rtl">{section.ar}</span>
+                <span className="cv-cat-count">{section.pieces.length} {section.pieces.length === 1 ? 'piece' : 'pieces'}</span>
+            </div>
+
+            <div className="cv-row-wrap">
+                <div className="cv-row" ref={row}>
+                    {section.pieces.map((piece) => (
+                        <figure className="cv-card" key={piece.en}>
+                            <button className="cv-card-btn" type="button" onClick={() => onOpen(piece)}>
+                                <span className="cv-card-fig">
+                                    <img src={piece.images[0].src} alt={piece.images[0].alt} loading="lazy" />
+                                </span>
+                                <span className="cv-card-en">{piece.en}</span>
+                            </button>
+                        </figure>
+                    ))}
+                </div>
+                {section.pieces.length > 1 && (
+                    <>
+                        <button className="cv-row-nav cv-row-prev" type="button" aria-label={`Scroll ${section.en} back`} onClick={() => nudge(-1)}>
+                            <span aria-hidden="true">‹</span>
+                        </button>
+                        <button className="cv-row-nav cv-row-next" type="button" aria-label={`Scroll ${section.en} forward`} onClick={() => nudge(1)}>
+                            <span aria-hidden="true">›</span>
+                        </button>
+                    </>
+                )}
+            </div>
+        </div>
+    );
+}
+
+/* ---------- piece detail ---------- */
+
+function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
+    const close = React.useRef<HTMLButtonElement>(null);
+
+    React.useEffect(() => {
+        close.current?.focus();
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', onKey);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = prev;
+        };
+    }, [onClose]);
+
+    return (
+        <div className="cv-modal" role="dialog" aria-modal="true" aria-label={piece.en} onClick={onClose}>
+            <div className="cv-modal-inner" onClick={(e) => e.stopPropagation()}>
+                <button className="cv-modal-x" type="button" onClick={onClose} aria-label="Close" ref={close}>
+                    <span aria-hidden="true">×</span>
+                </button>
+                <div className="cv-modal-imgs">
+                    {piece.images.map((image) => (
+                        <img key={image.src} src={image.src} alt={image.alt} />
+                    ))}
+                </div>
+                <div className="cv-modal-body">
+                    <h3 className="cv-modal-en">{piece.en}</h3>
+                    <p className="cv-modal-ar" lang="ar" dir="rtl">{piece.ar}</p>
+                    <p className="cv-modal-p">{piece.descEn}</p>
+                    <p className="cv-modal-p cv-modal-p-ar" lang="ar" dir="rtl">{piece.descAr}</p>
+                    <a className="cv-btn cv-modal-cta" href={DM} target="_blank" rel="noreferrer">
+                        Ask about this piece
+                    </a>
+                </div>
+            </div>
+        </div>
     );
 }
 
 export function App() {
     const [gate, setGate] = React.useState(true);
+    const [menu, setMenu] = React.useState(false);
+    const [openPiece, setOpenPiece] = React.useState<Piece | null>(null);
 
     React.useEffect(() => {
-        const t = window.setTimeout(() => setGate(false), 3400);
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const t = window.setTimeout(() => setGate(false), reduce ? 500 : 3000);
         return () => window.clearTimeout(t);
     }, []);
+
+    React.useEffect(() => {
+        if (!menu) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setMenu(false);
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [menu]);
 
     React.useEffect(() => {
         const root = document.querySelector('.cv');
@@ -332,89 +464,86 @@ export function App() {
         return () => io.disconnect();
     }, []);
 
+    const nav = [
+        { label: 'Home', href: '#top' },
+        { label: 'Shop', href: '#shop' },
+        { label: 'Feedback', href: '#feedback' },
+    ];
+
     return (
-        <main className="file-card">
+        <div className="file-card">
             <div className={`cv${gate ? ' is-gated' : ''}`}>
                 {gate && (
                     <div className="cv-gate">
                         <div className="cv-gate-inner">
-                            <Grow />
-                            <div className="cv-gate-mark">Créova</div>
-                            <p className="cv-gate-line">art is for you</p>
-                            <p className="cv-gate-ar" lang="ar">الفن ليك</p>
+                            <Intro />
                             <button className="cv-gate-skip" type="button" onClick={() => setGate(false)}>
-                                Skip intro
+                                Skip
                             </button>
                         </div>
                     </div>
                 )}
 
-                <header className="cv-hero" id="top">
-                    <span className="cv-hero-mark" aria-hidden="true">Créova</span>
-                    <div className="cv-hero-sides">
-                        <div className="cv-side">
-                            <span className="cv-side-en">Pendants &amp; chains</span>
-                            <span className="cv-side-ar" lang="ar">دلايات وسلاسل</span>
-                        </div>
-                        <div className="cv-side cv-side-r">
-                            <span className="cv-side-en">Dishes, lighters &amp; candles</span>
-                            <span className="cv-side-ar" lang="ar">أطباق وولاعات وشمع</span>
-                        </div>
-                    </div>
-                    <figure className="cv-hero-fig">
-                        <img src={mushroom.images[0].src} alt={mushroom.images[0].alt} />
-                    </figure>
-                    <div className="cv-hero-actions">
-                        <a className="cv-btn" href="#shop">See the pieces</a>
-                        <a className="cv-btn cv-btn-ghost" href={DM} target="_blank" rel="noreferrer">Order by message</a>
-                    </div>
+                <header className="cv-header">
+                    <a className="cv-brand" href="#top">Créova</a>
+
+                    <nav className="cv-nav" aria-label="Main">
+                        {nav.map((item) => (
+                            <a key={item.href} href={item.href}>{item.label}</a>
+                        ))}
+                        <a className="cv-nav-contact" href={DM} target="_blank" rel="noreferrer">Contact</a>
+                    </nav>
+
+                    <button
+                        className="cv-menu-btn"
+                        type="button"
+                        aria-expanded={menu}
+                        aria-controls="cv-menu"
+                        onClick={() => setMenu((v) => !v)}
+                    >
+                        {menu ? 'Close' : 'Menu'}
+                    </button>
                 </header>
 
+                <nav id="cv-menu" className={`cv-menu${menu ? ' is-open' : ''}`} aria-label="Mobile" hidden={!menu}>
+                    {nav.map((item) => (
+                        <a key={item.href} href={item.href} onClick={() => setMenu(false)}>{item.label}</a>
+                    ))}
+                    <a href={DM} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Contact</a>
+                </nav>
+
                 <main>
+                    <section className="cv-hero" id="top">
+                        <div className="cvh-stage">
+                            <span className="cvh-mark" aria-hidden="true">Créova</span>
+                            <figure className="cvh-fig">
+                                <img src={heroPiece} alt="The mushroom jewellery holder: a red spotted cap on a green base, with a small clay frog" />
+                            </figure>
+                        </div>
+                        <a className="cv-btn cvh-cta" href="#shop">Explore the pieces</a>
+                    </section>
+
                     <section className="cv-shop" id="shop">
                         <div className="cv-wrap">
                             <header className="cv-sec-head" data-rv="">
-                                <p className="cv-eyebrow">Shop</p>
-                                <h2 className="cv-h2">The pieces, by category</h2>
-                                <p className="cv-h2-ar" lang="ar">القطع، مقسمة على المجموعات</p>
+                                <h2 className="cv-h2">The pieces, by collection</h2>
+                                <p className="cv-sec-sub">
+                                    {allPieces.length} pieces, shaped by hand in air-dry clay. Each one exists once.
+                                </p>
                             </header>
 
                             {sections.map((section) => (
-                                <div className="cv-cat" key={section.en}>
-                                    <div className="cv-cat-head" data-rv="">
-                                        <h3 className="cv-cat-en">{section.en}</h3>
-                                        <p className="cv-cat-ar" lang="ar">{section.ar}</p>
-                                        <span className="cv-cat-count">{section.pieces.length} pieces</span>
-                                    </div>
-                                    <div className="cv-grid">
-                                        {section.pieces.map((piece) => (
-                                            <figure className="cv-card" key={piece.en} data-rv="">
-                                                <div className="cv-card-fig">
-                                                    <img src={piece.images[0].src} alt={piece.images[0].alt} />
-                                                </div>
-                                                <figcaption>
-                                                    <span className="cv-card-en">{piece.en}</span>
-                                                    <span className="cv-card-ar" lang="ar">{piece.ar}</span>
-                                                </figcaption>
-                                            </figure>
-                                        ))}
-                                    </div>
-                                </div>
+                                <PieceRow key={section.en} section={section} onOpen={setOpenPiece} />
                             ))}
                         </div>
                     </section>
 
-                    <section className="cv-feedback">
+                    <section className="cv-feedback" id="feedback">
                         <div className="cv-wrap-narrow" data-rv="">
-                            <p className="cv-eyebrow">Your words</p>
-                            <h2 className="cv-fb-h">From the people who own a piece</h2>
-                            <p className="cv-fb-ar" lang="ar">
-                                القطع لسه جديدة، والكلام اللي هنا هييجي من الناس اللي معاها قطعة، مش منّا. لو عندك واحدة، ابعت
-                                صورة ليها أو كلمتين على الرسائل، وهنحطهم هنا.
-                            </p>
+                            <h2 className="cv-fb-h">Words from people who own a piece</h2>
                             <p className="cv-fb-p">
-                                The pieces are new, so the words on this page will come from the people who own one, not from
-                                us. If you have a piece, send a photo of it or a few words by message and it goes here.
+                                The pieces are new. What appears here will come from the people who own one, not from us.
+                                If you have one, send a photo or a few words, and we will put them here.
                             </p>
                             <a className="cv-fb-link" href={DM} target="_blank" rel="noreferrer">Send a photo or a few words</a>
                         </div>
@@ -423,18 +552,20 @@ export function App() {
 
                 <footer className="cv-footer">
                     <div className="cv-footer-mark">Créova</div>
-                    <p className="cv-footer-line" lang="ar">كل قطعة ليها حكاية، ومصنوعة مخصوص عشانك</p>
-                    <nav className="cv-footer-nav">
+                    <p className="cv-footer-line">Every piece has a story, made just for you</p>
+                    <nav className="cv-footer-nav" aria-label="Collections">
                         {sections.map((section) => (
-                            <a key={section.en} href="#shop">{section.en}</a>
+                            <a key={section.en} href={`#${sectionId(section)}`}>{section.en}</a>
                         ))}
                     </nav>
                     <a className="cv-btn cv-btn-ghost cv-footer-btn" href={DM} target="_blank" rel="noreferrer">
                         Order by message
                     </a>
-                    <p className="cv-credit">Pieces and photos: the Créova Instagram account, @creova_0.</p>
+                    <p className="cv-credit">Photos from the Créova Instagram, @creova_0.</p>
                 </footer>
+
+                {openPiece && <PieceModal piece={openPiece} onClose={() => setOpenPiece(null)} />}
             </div>
-        </main>
+        </div>
     );
 }

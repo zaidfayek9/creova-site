@@ -1,0 +1,226 @@
+/* =====================================================================
+   Créova — intro animation + hero composition (final)
+   Loaded after style.css; scoped to .cv so it only touches this page.
+   ===================================================================== */
+
+/* ---------------- HERO ---------------- */
+.cv .cv-hero {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-height: 100svh;
+    padding: 9vh 5vw 8vh;
+    overflow: hidden;
+    background: radial-gradient(116% 76% at 50% 40%, #1b4734 0%, #0c2119 58%, #060f0b 100%);
+}
+
+.cvh-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.cvh-mark {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 31vw;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: #f7f0e3;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.cvh-fig {
+    position: relative;
+    z-index: 2;
+    width: 76vw;
+    margin: -5vw 0 0;
+}
+
+.cvh-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    object-fit: contain;
+    filter: drop-shadow(0 26px 42px rgba(0, 0, 0, 0.45));
+}
+
+.cv .cvh-cta {
+    position: relative;
+    z-index: 3;
+    margin: 4.5vw 0 0;
+    border-radius: 2px;
+}
+
+@media (min-width: 768px) {
+    .cv .cv-hero { padding: 10vh 6vw 9vh; }
+    .cvh-mark { font-size: 15vw; line-height: 0.78; }
+    .cvh-fig { width: 30vw; max-width: 420px; margin-top: -2.4vw; }
+    .cv .cvh-cta { margin-top: 1.6vw; }
+}
+
+/* ---------------- INTRO ---------------- */
+.cv .cv-gate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(116% 76% at 50% 40%, #1b4734 0%, #0c2119 58%, #060f0b 100%);
+    animation: cvh-gate-out 620ms cubic-bezier(0.4, 0, 0.2, 1) 2380ms forwards;
+}
+
+@keyframes cvh-gate-out {
+    to { opacity: 0; visibility: hidden; }
+}
+
+.cv .cv-gate-inner {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    padding: 0;
+    text-align: center;
+}
+
+.ci-svg {
+    display: block;
+    width: 145%;
+    margin-left: -22.5%;
+    height: auto;
+    overflow: visible;
+}
+
+@media (min-width: 768px) {
+    .ci-svg { width: 100%; margin-left: 0; }
+}
+
+.ci-word {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 150px;
+    letter-spacing: -0.02em;
+    fill: #f7f0e3;
+    opacity: 0;
+    animation: cvh-word-in 620ms cubic-bezier(0.22, 0.7, 0.3, 1) 90ms forwards;
+}
+
+@keyframes cvh-word-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ci-pop {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: cvh-pop 760ms cubic-bezier(0.16, 0.9, 0.24, 1) forwards;
+}
+
+@keyframes cvh-pop {
+    from { opacity: 0; transform: translateY(var(--from, 200px)) scale(0.16); }
+    55% { opacity: 1; }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cv .cv-gate-skip {
+    position: absolute;
+    left: 50%;
+    bottom: -64px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(247, 240, 227, 0.28);
+    color: rgba(247, 240, 227, 0.62);
+    background: transparent;
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 9px 20px;
+    border-radius: 2px;
+}
+
+.cv .cv-gate-skip:hover {
+    color: #f7f0e3;
+    border-color: rgba(247, 240, 227, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv .cv-gate { animation: none; }
+    .ci-word { opacity: 1; animation: none; transform: none; }
+    .ci-pop { opacity: 1; animation: none; transform: none; }
+}
+
+/* ---------------- header ---------------- */
+.cvh-nav {
+    position: absolute;
+    z-index: 6;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 6vw 0;
+}
+
+.cvh-brand {
+    font-family: var(--display);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    color: #f7f0e3;
+    text-decoration: none;
+}
+
+.cvh-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cvh-links a {
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247, 240, 227, 0.68);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cvh-links a:hover { color: #f7f0e3; }
+
+@media (min-width: 768px) {
+    .cvh-nav { padding: 30px 5vw 0; }
+    .cvh-brand { font-size: 20px; }
+    .cvh-links { gap: 30px; }
+    .cvh-links a { font-size: 11px; }
+}
+
+/* the chain keeps swinging for as long as the intro is on screen */
+.ci-swing {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: cvh-swing 1700ms ease-in-out 1600ms infinite;
+}
+
+@keyframes cvh-swing {
+    0%, 100% { transform: rotate(-4.5deg); }
+    50% { transform: rotate(4.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ci-swing { animation: none; }
+}
