@@ -19,7 +19,7 @@ import p0502 from './photos/05-02.jpg';
 import p0601 from './photos/06-01.jpg';
 import p0602 from './photos/06-02.jpg';
 import p0701 from './photos/07-01.jpg';
-import heroPiece from './photos/hero-piece.png';
+import heroPiece from './photos/hero-piece.webp';
 import p0702 from './photos/07-02.jpg';
 import p0703 from './photos/07-03.jpg';
 import p0801 from './photos/08-01.jpg';
@@ -535,7 +535,7 @@ export function App() {
                         <div className="cvh-stage">
                             <span className="cvh-mark" aria-hidden="true">Créova</span>
                             <figure className="cvh-fig">
-                                <img src={heroPiece} alt="The mushroom jewellery holder: a red spotted cap on a green base, with a small clay frog" />
+                                <img src={heroPiece} fetchPriority="high" decoding="async" alt="The mushroom jewellery holder: a red spotted cap on a green base, with a small clay frog" />
                             </figure>
                         </div>
                         <a className="cv-btn cvh-cta" href="#shop">Explore the pieces</a>
