@@ -266,3 +266,12 @@
 /* ---------------- contrast ---------------- */
 .cv-credit, .cv-cat-count { color: rgba(247, 240, 227, 0.6); }
 .cv-fb-p { color: rgba(247, 240, 227, 0.78); }
+
+/* pre-filled DM note under the product CTA */
+.cv-modal-copied {
+    margin: 12px 0 0;
+    min-height: 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(247, 240, 227, 0.72);
+}

@@ -380,6 +380,16 @@ function PieceRow({ section, onOpen }: { section: Section; onOpen: (piece: Piece
 
 function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
     const close = React.useRef<HTMLButtonElement>(null);
+    const [copied, setCopied] = React.useState(false);
+
+    const askAbout = (p: Piece) => {
+        const text = `أهلاً، ممكن أعرف سعر قطعة "${p.en}"؟`;
+        setCopied(true);
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).catch(() => undefined);
+        }
+        window.setTimeout(() => setCopied(false), 6000);
+    };
 
     React.useEffect(() => {
         close.current?.focus();
@@ -409,9 +419,18 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
                 <div className="cv-modal-body">
                     <h3 className="cv-modal-en">{piece.en}</h3>
                     <p className="cv-modal-p">{piece.descEn}</p>
-                    <a className="cv-btn cv-modal-cta" href={DM} target="_blank" rel="noreferrer">
+                    <a
+                        className="cv-btn cv-modal-cta"
+                        href={DM}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => askAbout(piece)}
+                    >
                         Ask about this piece
                     </a>
+                    <p className="cv-modal-copied" aria-live="polite">
+                        {copied ? 'Message copied. Paste it in the chat.' : ''}
+                    </p>
                 </div>
             </div>
         </div>
