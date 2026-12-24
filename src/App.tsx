@@ -46,7 +46,7 @@ const sections: Section[] = [
         pieces: [
             {
                 en: 'Your Star',
-                ar: 'دلاية «Your Star»',
+                ar: 'دلاية النجمة الخضرا',
                 descEn: 'A star with a green spiral in its centre, on a black cord with two wooden beads.',
                 descAr: 'نجمة في وسطها حلزون أخضر، على حبل أسود بخرزتين خشب.',
                 images: [
@@ -338,15 +338,15 @@ function PieceRow({ section, onOpen }: { section: Section; onOpen: (piece: Piece
         if (!el) return;
         const card = el.querySelector<HTMLElement>('.cv-card');
         const step = card ? card.offsetWidth + 18 : el.clientWidth * 0.8;
-        el.scrollBy({ left: dir * step, behavior: 'smooth' });
+        const rtl = getComputedStyle(el).direction === 'rtl';
+        el.scrollBy({ left: dir * step * (rtl ? -1 : 1), behavior: 'smooth' });
     };
 
     return (
         <div className="cv-cat" id={sectionId(section)}>
             <div className="cv-cat-head" data-rv="">
-                <h3 className="cv-cat-en">{section.en}</h3>
-                <span className="cv-cat-ar" lang="ar" dir="rtl">{section.ar}</span>
-                <span className="cv-cat-count">{section.pieces.length} {section.pieces.length === 1 ? 'piece' : 'pieces'}</span>
+                <h3 className="cv-cat-en" lang="ar" dir="rtl">{section.ar}</h3>
+                <span className="cv-cat-count">{section.pieces.length} قطعة</span>
             </div>
 
             <div className="cv-row-wrap">
@@ -357,18 +357,18 @@ function PieceRow({ section, onOpen }: { section: Section; onOpen: (piece: Piece
                                 <span className="cv-card-fig">
                                     <img src={piece.images[0].src} alt={piece.images[0].alt} loading="lazy" />
                                 </span>
-                                <span className="cv-card-en">{piece.en}</span>
+                                <span className="cv-card-en" lang="ar" dir="rtl">{piece.ar}</span>
                             </button>
                         </figure>
                     ))}
                 </div>
                 {section.pieces.length > 1 && (
                     <>
-                        <button className="cv-row-nav cv-row-prev" type="button" aria-label={`Scroll ${section.en} back`} onClick={() => nudge(-1)}>
-                            <span aria-hidden="true">‹</span>
-                        </button>
-                        <button className="cv-row-nav cv-row-next" type="button" aria-label={`Scroll ${section.en} forward`} onClick={() => nudge(1)}>
+                        <button className="cv-row-nav cv-row-prev" type="button" style={{ left: 'auto', right: 6 }} aria-label="ارجع لورا" onClick={() => nudge(-1)}>
                             <span aria-hidden="true">›</span>
+                        </button>
+                        <button className="cv-row-nav cv-row-next" type="button" style={{ right: 'auto', left: 6 }} aria-label="كمل لقدام" onClick={() => nudge(1)}>
+                            <span aria-hidden="true">‹</span>
                         </button>
                     </>
                 )}
@@ -397,7 +397,7 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
     }, [onClose]);
 
     return (
-        <div className="cv-modal" role="dialog" aria-modal="true" aria-label={piece.en} onClick={onClose}>
+        <div className="cv-modal" role="dialog" aria-modal="true" aria-label={piece.ar} onClick={onClose}>
             <div className="cv-modal-inner" onClick={(e) => e.stopPropagation()}>
                 <button className="cv-modal-x" type="button" onClick={onClose} aria-label="Close" ref={close}>
                     <span aria-hidden="true">×</span>
@@ -408,12 +408,10 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
                     ))}
                 </div>
                 <div className="cv-modal-body">
-                    <h3 className="cv-modal-en">{piece.en}</h3>
-                    <p className="cv-modal-ar" lang="ar" dir="rtl">{piece.ar}</p>
-                    <p className="cv-modal-p">{piece.descEn}</p>
-                    <p className="cv-modal-p cv-modal-p-ar" lang="ar" dir="rtl">{piece.descAr}</p>
+                    <h3 className="cv-modal-en" lang="ar" dir="rtl">{piece.ar}</h3>
+                    <p className="cv-modal-p" lang="ar" dir="rtl">{piece.descAr}</p>
                     <a className="cv-btn cv-modal-cta" href={DM} target="_blank" rel="noreferrer">
-                        Ask about this piece
+                        كلمنا عن القطعة
                     </a>
                 </div>
             </div>
@@ -465,20 +463,20 @@ export function App() {
     }, []);
 
     const nav = [
-        { label: 'Home', href: '#top' },
-        { label: 'Shop', href: '#shop' },
-        { label: 'Feedback', href: '#feedback' },
+        { label: 'الرئيسية', href: '#top' },
+        { label: 'المتجر', href: '#shop' },
+        { label: 'الآراء', href: '#feedback' },
     ];
 
     return (
         <div className="file-card">
-            <div className={`cv${gate ? ' is-gated' : ''}`}>
+            <div className={`cv${gate ? ' is-gated' : ''}`} dir="rtl" lang="ar">
                 {gate && (
                     <div className="cv-gate">
                         <div className="cv-gate-inner">
                             <Intro />
                             <button className="cv-gate-skip" type="button" onClick={() => setGate(false)}>
-                                Skip
+                                تخطي
                             </button>
                         </div>
                     </div>
@@ -487,11 +485,11 @@ export function App() {
                 <header className="cv-header">
                     <a className="cv-brand" href="#top">Créova</a>
 
-                    <nav className="cv-nav" aria-label="Main">
+                    <nav className="cv-nav" aria-label="التنقل">
                         {nav.map((item) => (
                             <a key={item.href} href={item.href}>{item.label}</a>
                         ))}
-                        <a className="cv-nav-contact" href={DM} target="_blank" rel="noreferrer">Contact</a>
+                        <a className="cv-nav-contact" href={DM} target="_blank" rel="noreferrer">تواصل</a>
                     </nav>
 
                     <button
@@ -501,15 +499,15 @@ export function App() {
                         aria-controls="cv-menu"
                         onClick={() => setMenu((v) => !v)}
                     >
-                        {menu ? 'Close' : 'Menu'}
+                        {menu ? 'إغلاق' : 'القائمة'}
                     </button>
                 </header>
 
-                <nav id="cv-menu" className={`cv-menu${menu ? ' is-open' : ''}`} aria-label="Mobile" hidden={!menu}>
+                <nav id="cv-menu" className={`cv-menu${menu ? ' is-open' : ''}`} aria-label="قائمة الموبايل" hidden={!menu}>
                     {nav.map((item) => (
                         <a key={item.href} href={item.href} onClick={() => setMenu(false)}>{item.label}</a>
                     ))}
-                    <a href={DM} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Contact</a>
+                    <a href={DM} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>تواصل</a>
                 </nav>
 
                 <main>
@@ -517,18 +515,18 @@ export function App() {
                         <div className="cvh-stage">
                             <span className="cvh-mark" aria-hidden="true">Créova</span>
                             <figure className="cvh-fig">
-                                <img src={heroPiece} alt="The mushroom jewellery holder: a red spotted cap on a green base, with a small clay frog" />
+                                <img src={heroPiece} alt="حاملة إكسسوارات على شكل مشروم: قبعة حمرا منقّطة على قاعدة خضرا، ومعاها ضفدعة صغيرة من الطين" />
                             </figure>
                         </div>
-                        <a className="cv-btn cvh-cta" href="#shop">Explore the pieces</a>
+                        <a className="cv-btn cvh-cta" href="#shop">اتفرج على القطع</a>
                     </section>
 
                     <section className="cv-shop" id="shop">
                         <div className="cv-wrap">
                             <header className="cv-sec-head" data-rv="">
-                                <h2 className="cv-h2">The pieces, by collection</h2>
+                                <h2 className="cv-h2">القطع، قسم قسم</h2>
                                 <p className="cv-sec-sub">
-                                    {allPieces.length} pieces, shaped by hand in air-dry clay. Each one exists once.
+                                    {allPieces.length} قطعة، كل واحدة متشكّلة بإيد من الطين. مفيش قطعتين زي بعض.
                                 </p>
                             </header>
 
@@ -540,28 +538,28 @@ export function App() {
 
                     <section className="cv-feedback" id="feedback">
                         <div className="cv-wrap-narrow" data-rv="">
-                            <h2 className="cv-fb-h">Words from people who own a piece</h2>
+                            <h2 className="cv-fb-h">كلام من اللي معاهم قطعة</h2>
                             <p className="cv-fb-p">
-                                The pieces are new. What appears here will come from the people who own one, not from us.
-                                If you have one, send a photo or a few words, and we will put them here.
+                                القطع لسه جديدة. اللي هيتكتب هنا هييجي من الناس اللي معاها قطعة، مش مننا.
+                                لو معاك واحدة، ابعتلنا صورة أو كلمتين ونحطهم هنا.
                             </p>
-                            <a className="cv-fb-link" href={DM} target="_blank" rel="noreferrer">Send a photo or a few words</a>
+                            <a className="cv-fb-link" href={DM} target="_blank" rel="noreferrer">ابعت صورة أو كلمتين</a>
                         </div>
                     </section>
                 </main>
 
                 <footer className="cv-footer">
                     <div className="cv-footer-mark">Créova</div>
-                    <p className="cv-footer-line">Every piece has a story, made just for you</p>
-                    <nav className="cv-footer-nav" aria-label="Collections">
+                    <p className="cv-footer-line">كل قطعة ليها حكاية، متعمولة مخصوص ليك</p>
+                    <nav className="cv-footer-nav" aria-label="الأقسام">
                         {sections.map((section) => (
-                            <a key={section.en} href={`#${sectionId(section)}`}>{section.en}</a>
+                            <a key={section.en} href={`#${sectionId(section)}`}>{section.ar}</a>
                         ))}
                     </nav>
                     <a className="cv-btn cv-btn-ghost cv-footer-btn" href={DM} target="_blank" rel="noreferrer">
-                        Order by message
+                        اطلب برسالة
                     </a>
-                    <p className="cv-credit">Photos from the Créova Instagram, @creova_0.</p>
+                    <p className="cv-credit">الصور من إنستجرام كريوفا، @creova_0</p>
                 </footer>
 
                 {openPiece && <PieceModal piece={openPiece} onClose={() => setOpenPiece(null)} />}

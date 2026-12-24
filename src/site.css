@@ -264,3 +264,61 @@
 /* ---------------- contrast ---------------- */
 .cv-credit, .cv-cat-count { color: rgba(247, 240, 227, 0.6); }
 .cv-fb-p { color: rgba(247, 240, 227, 0.78); }
+
+/* ---------------- Arabic-first typography + RTL ---------------- */
+.cv-h2,
+.cv-cat-en,
+.cv-card-en,
+.cv-modal-en,
+.cv-fb-h,
+.cv-footer-line,
+.cv-nav a,
+.cv-menu a,
+.cv-menu-btn,
+.cv-btn,
+.cv-sec-sub,
+.cv-fb-p,
+.cv-fb-link,
+.cv-cat-count,
+.cv-footer-nav a,
+.cv-modal-p {
+    font-family: var(--ar-display);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.cv-h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.55; }
+.cv-sec-sub { margin: 12px auto 0; max-width: 46ch; font-size: 15px; line-height: 1.9; color: rgba(247, 240, 227, 0.74); }
+.cv-cat-en { font-size: clamp(21px, 2.2vw, 27px); line-height: 1.6; }
+.cv-card-en { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+.cv-cat-count { font-size: 12px; }
+.cv-nav a { font-size: 14px; }
+.cv-menu-btn { font-size: 13px; padding: 9px 16px; }
+.cv-menu a { font-size: 15px; padding: 14px 0; }
+.cv-btn { font-size: 15px; letter-spacing: 0; }
+.cv-modal-en { font-size: 26px; line-height: 1.5; }
+.cv-modal-p { margin-top: 12px; font-size: 15px; line-height: 1.95; }
+.cv-fb-h { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.55; }
+.cv-fb-p { font-size: 15px; line-height: 1.95; }
+.cv-fb-link { font-size: 15px; }
+.cv-footer-line { font-size: 15px; }
+.cv-footer-nav a { font-size: 14px; }
+
+/* RTL geometry */
+.cv-cat-count { margin-left: 0; margin-inline-start: 0; }
+.cv-card-btn { text-align: start; }
+.cv-row { scroll-padding-left: 0; scroll-padding-inline-start: 20px; }
+.cv-row-prev { left: auto; right: auto; inset-inline-start: 6px; }
+.cv-row-next { left: auto; right: auto; inset-inline-end: 6px; }
+.cv[dir='rtl'] .cv-row-prev { left: auto; right: 6px; }
+.cv[dir='rtl'] .cv-row-next { right: auto; left: 6px; }
+
+@media (min-width: 768px) {
+    .cv-row { scroll-padding-inline-start: 44px; }
+}
+
+/* feedback block reads as one centred column */
+.cv-fb-h, .cv-fb-p, .cv-fb-ar { text-align: center; }
+.cv-fb-link { display: inline-block; }
+.cv-feedback .cv-wrap-narrow { text-align: center; }
+.cv-credit { font-family: var(--ar-display); letter-spacing: 0; }
