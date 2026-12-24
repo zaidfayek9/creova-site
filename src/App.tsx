@@ -500,6 +500,7 @@ export function App() {
                     </div>
                 )}
 
+                <div className="cv-top">
                 <header className="cv-header">
                     <a className="cv-brand" href="#top">Créova</a>
 
@@ -527,6 +528,7 @@ export function App() {
                     ))}
                     <a href={DM} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Contact</a>
                 </nav>
+                </div>
 
                 <main>
                     <section className="cv-hero" id="top">
