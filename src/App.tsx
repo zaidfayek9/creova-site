@@ -382,12 +382,20 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
     const close = React.useRef<HTMLButtonElement>(null);
     const [ask, setAsk] = React.useState<string | null>(null);
 
-    const askAbout = (p: Piece) => {
+    const askAbout = async (p: Piece) => {
         const text = `أهلاً، ممكن أعرف سعر قطعة "${p.en}"؟`;
-        setAsk(text);
-        if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(text).catch(() => undefined);
+        const share = (navigator as Navigator & { share?: (d: ShareData) => Promise<void> }).share;
+        if (share) {
+            try {
+                await share.call(navigator, { text });
+                return;
+            } catch {
+                /* cancelled or blocked, fall through */
+            }
         }
+        setAsk(text);
+        navigator.clipboard?.writeText(text).catch(() => undefined);
+        window.open(DM, '_blank', 'noopener');
     };
 
     React.useEffect(() => {
@@ -418,15 +426,9 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
                 <div className="cv-modal-body">
                     <h3 className="cv-modal-en">{piece.en}</h3>
                     <p className="cv-modal-p">{piece.descEn}</p>
-                    <a
-                        className="cv-btn cv-modal-cta"
-                        href={DM}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => askAbout(piece)}
-                    >
+                    <button className="cv-btn cv-modal-cta" type="button" onClick={() => askAbout(piece)}>
                         Ask about this piece
-                    </a>
+                    </button>
                     {ask && (
                         <div className="cv-dm" aria-live="polite">
                             <p className="cv-dm-label">Your message is copied. Paste it in the chat.</p>

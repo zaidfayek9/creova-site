@@ -303,3 +303,5 @@
     text-transform: uppercase;
     cursor: pointer;
 }
+
+button.cv-btn { cursor: pointer; }
