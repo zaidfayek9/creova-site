@@ -382,20 +382,20 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
     const close = React.useRef<HTMLButtonElement>(null);
     const [ask, setAsk] = React.useState<string | null>(null);
 
-    const askAbout = async (p: Piece) => {
+    const timer = React.useRef<number | null>(null);
+
+    React.useEffect(() => () => {
+        if (timer.current) window.clearTimeout(timer.current);
+    }, []);
+
+    const askAbout = (p: Piece) => {
         const text = `أهلاً، ممكن أعرف سعر قطعة "${p.en}"؟`;
-        const share = (navigator as Navigator & { share?: (d: ShareData) => Promise<void> }).share;
-        if (share) {
-            try {
-                await share.call(navigator, { text });
-                return;
-            } catch {
-                /* cancelled or blocked, fall through */
-            }
-        }
         setAsk(text);
         navigator.clipboard?.writeText(text).catch(() => undefined);
-        window.open(DM, '_blank', 'noopener');
+        if (timer.current) window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => {
+            window.location.href = DM;
+        }, 3500);
     };
 
     React.useEffect(() => {
@@ -431,15 +431,27 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
                     </button>
                     {ask && (
                         <div className="cv-dm" aria-live="polite">
-                            <p className="cv-dm-label">Your message is copied. Paste it in the chat.</p>
+                            <p className="cv-dm-label">Your message is copied. Opening Instagram in a moment.</p>
                             <p className="cv-dm-text" dir="rtl" lang="ar">{ask}</p>
-                            <button
-                                className="cv-dm-copy"
-                                type="button"
-                                onClick={() => navigator.clipboard?.writeText(ask).catch(() => undefined)}
-                            >
-                                Copy again
-                            </button>
+                            <div className="cv-dm-actions">
+                                <button
+                                    className="cv-dm-copy"
+                                    type="button"
+                                    onClick={() => navigator.clipboard?.writeText(ask).catch(() => undefined)}
+                                >
+                                    Copy again
+                                </button>
+                                <button
+                                    className="cv-dm-copy"
+                                    type="button"
+                                    onClick={() => {
+                                        if (timer.current) window.clearTimeout(timer.current);
+                                        window.location.href = DM;
+                                    }}
+                                >
+                                    Open Instagram
+                                </button>
+                            </div>
                         </div>
                     )}
                 </div>

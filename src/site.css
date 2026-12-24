@@ -305,3 +305,5 @@
 }
 
 button.cv-btn { cursor: pointer; }
+
+.cv-dm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
