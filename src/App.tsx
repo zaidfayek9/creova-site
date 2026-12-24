@@ -380,15 +380,14 @@ function PieceRow({ section, onOpen }: { section: Section; onOpen: (piece: Piece
 
 function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
     const close = React.useRef<HTMLButtonElement>(null);
-    const [copied, setCopied] = React.useState(false);
+    const [ask, setAsk] = React.useState<string | null>(null);
 
     const askAbout = (p: Piece) => {
         const text = `أهلاً، ممكن أعرف سعر قطعة "${p.en}"؟`;
-        setCopied(true);
+        setAsk(text);
         if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(text).catch(() => undefined);
         }
-        window.setTimeout(() => setCopied(false), 6000);
     };
 
     React.useEffect(() => {
@@ -428,9 +427,19 @@ function PieceModal({ piece, onClose }: { piece: Piece; onClose: () => void }) {
                     >
                         Ask about this piece
                     </a>
-                    <p className="cv-modal-copied" aria-live="polite">
-                        {copied ? 'Message copied. Paste it in the chat.' : ''}
-                    </p>
+                    {ask && (
+                        <div className="cv-dm" aria-live="polite">
+                            <p className="cv-dm-label">Your message is copied. Paste it in the chat.</p>
+                            <p className="cv-dm-text" dir="rtl" lang="ar">{ask}</p>
+                            <button
+                                className="cv-dm-copy"
+                                type="button"
+                                onClick={() => navigator.clipboard?.writeText(ask).catch(() => undefined)}
+                            >
+                                Copy again
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
